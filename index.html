@@ -51,40 +51,40 @@
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 300;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Light.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Light.woff') format('woff');
+            src: url('fonts/TildaSans-Light.woff2') format('woff2'),
+                 url('fonts/TildaSans-Light.woff') format('woff');
             font-display: swap;
         }
         @font-face {
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 400;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Regular.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Regular.woff') format('woff');
+            src: url('fonts/TildaSans-Regular.woff2') format('woff2'),
+                 url('fonts/TildaSans-Regular.woff') format('woff');
             font-display: swap;
         }
         @font-face {
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 500;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Medium.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Medium.woff') format('woff');
+            src: url('fonts/TildaSans-Medium.woff2') format('woff2'),
+                 url('fonts/TildaSans-Medium.woff') format('woff');
             font-display: swap;
         }
         @font-face {
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 600;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Semibold.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Semibold.woff') format('woff');
+            src: url('fonts/TildaSans-Semibold.woff2') format('woff2'),
+                 url('fonts/TildaSans-Semibold.woff') format('woff');
             font-display: swap;
         }
         @font-face {
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 700;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Bold.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Bold.woff') format('woff');
+            src: url('fonts/TildaSans-Bold.woff2') format('woff2'),
+                 url('fonts/TildaSans-Bold.woff') format('woff');
             font-display: swap;
         }
 
@@ -1648,7 +1648,7 @@
                     <div class="team-info">
                         <h3 class="team-name">Evochka</h3>
                         <div class="team-handle">SMM-specialist</div>
-                        <div class="team-role"><a href="" target="_blank" rel="noopener noreferrer">meow</a></div>
+                        <div class="team-role"><span>meow</span></div>
                     </div>
                 </article>
             </div>
@@ -1691,7 +1691,7 @@
                     <p class="review-quote">
                         «Фотографа рекомендую, есть свое видение, стиль. Работает скрытно, не мешая никому. Всем советую🙌🏼 качество (Репортаж)»
                     </p>
-                    <div class="review-author">Стас Стэпман</div>
+                    <div class="review-author">Заказчик</div>
                 </article>
             </div>
         </div>
@@ -1740,12 +1740,19 @@
 
     <div class="section-divider"></div>
 
-    <footer class="site-footer">
+        <footer class="site-footer">
         <div class="container">
             <div>© 2026 CHECHEVATA. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</div>
-            <div style="max-width: 720px; margin: 12px auto 0; font-size: 12px; color: rgba(255, 255, 255, 0.32); line-height: 1.45;">
-                Информация на сайте носит ознакомительный характер и не является публичной офертой (ст. 437 ГК РФ).<br>
-                *Meta Platforms Inc. (владелец соцсети Instagram) признана экстремистской организацией, её деятельность запрещена на территории РФ.
+            <div style="margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, 0.55); line-height: 1.6;">
+                Самозанятый Гукасьян Даниил Арутюнович &bull; ИНН 780725048634 &bull; г. Санкт-Петербург &bull;
+                <a href="mailto:girokira1@yandex.ru" style="text-decoration: underline;">girokira1@yandex.ru</a>
+            </div>
+            <div style="margin-top: 10px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 20px; font-size: 13px;">
+                <a href="policy.html" style="text-decoration: underline; color: rgba(255, 255, 255, 0.72);">Политика обработки персональных данных</a>
+                <button type="button" id="openCookieSettings" style="background: none; border: none; color: rgba(255, 255, 255, 0.72); text-decoration: underline; cursor: pointer; font: inherit; padding: 0;">Настройки cookie</button>
+            </div>
+            <div style="max-width: 720px; margin: 12px auto 0; font-size: 12px; color: rgba(255, 255, 255, 0.34); line-height: 1.45;">
+                Информация на сайте и указанные цены носят ознакомительный характер и не являются публичной офертой (ст. 437 ГК РФ).
             </div>
         </div>
     </footer>
@@ -1815,6 +1822,250 @@
                     closeLightbox();
                 }
             });
+        })();
+    </script>
+    <!-- COOKIE-БАННЕР -->
+    <style>
+        .che-cookie {
+            display: none;
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: min(352px, calc(100vw - 32px));
+            background: rgba(20, 20, 18, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(232, 220, 200, 0.18);
+            border-radius: 18px;
+            padding: 16px 18px;
+            z-index: 10000;
+            color: #ffffff;
+            font-size: 13px;
+            line-height: 1.45;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        .che-cookie-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .che-cookie-title {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #e8dcc8;
+        }
+        .che-cookie-toggle {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.55);
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            padding: 0;
+            transition: color 0.2s ease;
+        }
+        .che-cookie-toggle:hover {
+            color: #ffffff;
+        }
+        .che-cookie-text {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 12.5px;
+            margin-bottom: 12px;
+        }
+        .che-cookie-text a {
+            color: #e8dcc8;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .che-cookie-prefs {
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .che-cookie-prefs.open {
+            display: flex;
+        }
+        .che-cookie-prefs label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .che-cookie-prefs input[type="checkbox"] {
+            accent-color: #e8dcc8;
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+        .che-cookie-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .che-cookie-btn {
+            flex: 1;
+            padding: 9px 12px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        .che-cookie-btn-accept {
+            background: #ffffff;
+            color: #131312;
+            border: 1px solid #ffffff;
+        }
+        .che-cookie-btn-accept:hover {
+            background: #e8dcc8;
+            border-color: #e8dcc8;
+        }
+        .che-cookie-btn-reject {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+        }
+        .che-cookie-btn-reject:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+        .che-cookie-save {
+            display: none;
+            width: 100%;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid rgba(232, 220, 200, 0.35);
+            color: #e8dcc8;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        .che-cookie-save.open {
+            display: block;
+        }
+        .che-cookie-save:hover {
+            background: rgba(232, 220, 200, 0.12);
+        }
+        @media screen and (max-width: 480px) {
+            .che-cookie {
+                right: 16px;
+                left: 16px;
+                bottom: 16px;
+                width: auto;
+                padding: 14px 16px;
+            }
+        }
+    </style>
+
+    <div id="cookieBanner" class="che-cookie" role="dialog" aria-label="Настройки файлов cookie">
+        <div class="che-cookie-head">
+            <span class="che-cookie-title">Cookie</span>
+            <button type="button" id="cookieTogglePrefs" class="che-cookie-toggle">Настроить</button>
+        </div>
+        <p class="che-cookie-text">
+            Используем технические cookie и плеер Rutube (только с вашего согласия).
+            <a href="policy.html">Политика ПДн</a>
+        </p>
+        <div id="cookiePrefs" class="che-cookie-prefs">
+            <label style="opacity:0.75; cursor:not-allowed;">
+                <input type="checkbox" checked disabled />
+                <span>Технические (обязательные)</span>
+            </label>
+            <label>
+                <input type="checkbox" id="cookieMediaCheck" />
+                <span>Видеоплеер Rutube</span>
+            </label>
+        </div>
+        <div class="che-cookie-actions">
+            <button type="button" id="cookieAcceptAll" class="che-cookie-btn che-cookie-btn-accept">Принять</button>
+            <button type="button" id="cookieRejectAll" class="che-cookie-btn che-cookie-btn-reject">Отклонить</button>
+        </div>
+        <button type="button" id="cookieSaveChoice" class="che-cookie-save">Сохранить выбор</button>
+    </div>
+
+    <script>
+        (function() {
+            const STORAGE_KEY = 'chechevata_cookie_consent_v1';
+            const banner = document.getElementById('cookieBanner');
+            const prefs = document.getElementById('cookiePrefs');
+            const toggleBtn = document.getElementById('cookieTogglePrefs');
+            const mediaCheck = document.getElementById('cookieMediaCheck');
+            const saveBtn = document.getElementById('cookieSaveChoice');
+            const openBtn = document.getElementById('openCookieSettings');
+
+            function getConsent() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY));
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function saveConsent(mediaAllowed) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        necessary: true,
+                        media: !!mediaAllowed,
+                        updatedAt: new Date().toISOString()
+                    }));
+                } catch (e) {}
+                if (banner) banner.style.display = 'none';
+            }
+
+            function openBanner(expandPrefs) {
+                const current = getConsent();
+                if (mediaCheck) mediaCheck.checked = current ? !!current.media : false;
+                if (expandPrefs && prefs && saveBtn) {
+                    prefs.classList.add('open');
+                    saveBtn.classList.add('open');
+                }
+                if (banner) banner.style.display = 'block';
+            }
+
+            if (!getConsent()) {
+                openBanner(false);
+            }
+
+            if (toggleBtn && prefs && saveBtn) {
+                toggleBtn.addEventListener('click', function() {
+                    const opened = prefs.classList.toggle('open');
+                    saveBtn.classList.toggle('open', opened);
+                });
+            }
+
+            const acceptBtn = document.getElementById('cookieAcceptAll');
+            const rejectBtn = document.getElementById('cookieRejectAll');
+
+            if (acceptBtn) acceptBtn.addEventListener('click', function() { saveConsent(true); });
+            if (rejectBtn) rejectBtn.addEventListener('click', function() { saveConsent(false); });
+            if (saveBtn) saveBtn.addEventListener('click', function() { saveConsent(mediaCheck && mediaCheck.checked); });
+            if (openBtn) openBtn.addEventListener('click', function() { openBanner(true); });
+
+            window.canLoadThirdPartyMedia = function() {
+                const consent = getConsent();
+                if (consent && consent.media) return true;
+                openBanner(true);
+                return false;
+            };
         })();
     </script>
 </body>

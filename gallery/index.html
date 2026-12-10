@@ -38,40 +38,40 @@
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 300;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Light.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Light.woff') format('woff');
+            src: url('../fonts/TildaSans-Light.woff2') format('woff2'),
+                 url('../fonts/TildaSans-Light.woff') format('woff');
             font-display: swap;
         }
         @font-face {
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 400;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Regular.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Regular.woff') format('woff');
+            src: url('../fonts/TildaSans-Regular.woff2') format('woff2'),
+                 url('../fonts/TildaSans-Regular.woff') format('woff');
             font-display: swap;
         }
         @font-face {
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 500;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Medium.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Medium.woff') format('woff');
+            src: url('../fonts/TildaSans-Medium.woff2') format('woff2'),
+                 url('../fonts/TildaSans-Medium.woff') format('woff');
             font-display: swap;
         }
         @font-face {
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 600;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Semibold.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Semibold.woff') format('woff');
+            src: url('../fonts/TildaSans-Semibold.woff2') format('woff2'),
+                 url('../fonts/TildaSans-Semibold.woff') format('woff');
             font-display: swap;
         }
         @font-face {
             font-family: 'TildaSans';
             font-style: normal;
             font-weight: 700;
-            src: url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Bold.woff2') format('woff2'),
-                 url('https://static.tildacdn.com/fonts/tildasans/TildaSans-Bold.woff') format('woff');
+            src: url('../fonts/TildaSans-Bold.woff2') format('woff2'),
+                 url('../fonts/TildaSans-Bold.woff') format('woff');
             font-display: swap;
         }
 
@@ -639,9 +639,80 @@
                 height: 340px;
             }
         }
-    </style>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css" />
+        /* Встроенный лайтбокс для серий фотографий (без jQuery и внешних CDN) */
+        .che-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(10, 10, 10, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .che-lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .che-lightbox-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 92vw;
+            max-height: 82vh;
+        }
+        .che-lightbox-img {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+            object-fit: contain;
+        }
+        .che-lightbox-caption {
+            margin-top: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            text-align: center;
+        }
+        .che-lightbox-btn {
+            position: fixed;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.25s ease, color 0.25s ease;
+            z-index: 10001;
+        }
+        .che-lightbox-btn:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+        .che-lightbox-close { top: 20px; right: 20px; }
+        .che-lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+        .che-lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
+        .che-lightbox-btn.hidden { display: none; }
+        @media screen and (max-width: 600px) {
+            .che-lightbox-prev { left: 10px; width: 40px; height: 40px; font-size: 20px; }
+            .che-lightbox-next { right: 10px; width: 40px; height: 40px; font-size: 20px; }
+        }
+
+    </style>
 </head>
 <body>
 
@@ -864,7 +935,7 @@
                             <a href="../media/gallery2/series14_4.jpg" class="gallery-link" style="display:none"></a>
                         </div>
                         <h2 class="work-title">Имидж фотосессия</h2>
-                        <div class="work-descr">Директор Ульяна Талалакина</div>
+                        <div class="work-descr">Ульяна Талалакина</div>
                     </article>
 
                     <article class="work-card">
@@ -899,54 +970,54 @@
                 <div class="works-grid">
 
                     <article class="work-card">
-                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-1" style="background-image: url('https://rutube.ru/api/video/c251bef202788ae64476e4a695da616a/thumbnail/?redirect=1');">
+                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-1" style="background-image: url('../media/video-thumbs/video-1.jpg'), linear-gradient(135deg, #242422 0%, #141413 100%);">
                             <div class="video-play-overlay"><div class="video-play-btn">▶</div></div>
-                            <iframe id="video-1" src="" frameBorder="0" allow="clipboard-write" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+                            <iframe id="video-1" src="" frameBorder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
                         </div>
                         <h2 class="work-title">Натура — Выходи гулять</h2>
                         <div class="work-descr">Музыкальный клип</div>
                     </article>
 
                     <article class="work-card">
-                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-2" style="background-image: url('https://rutube.ru/api/video/30fd86e02ee2b36a7e372485ec2cf0bf/thumbnail/?redirect=1');">
+                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-2" style="background-image: url('../media/video-thumbs/video-2.jpg'), linear-gradient(135deg, #242422 0%, #141413 100%);">
                             <div class="video-play-overlay"><div class="video-play-btn">▶</div></div>
-                            <iframe id="video-2" src="" frameBorder="0" allow="clipboard-write" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+                            <iframe id="video-2" src="" frameBorder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
                         </div>
                         <h2 class="work-title">Sofia Lorens — Пенициллиновые спицы</h2>
                         <div class="work-descr">Музыкальный клип</div>
                     </article>
 
                     <article class="work-card">
-                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-3" style="background-image: url('https://rutube.ru/api/video/eb624da8ad6e5dc8a0917f437f7f7383/thumbnail/?redirect=1');">
+                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-3" style="background-image: url('../media/video-thumbs/video-3.jpg'), linear-gradient(135deg, #242422 0%, #141413 100%);">
                             <div class="video-play-overlay"><div class="video-play-btn">▶</div></div>
-                            <iframe id="video-3" src="" frameBorder="0" allow="clipboard-write" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+                            <iframe id="video-3" src="" frameBorder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
                         </div>
                         <h2 class="work-title">Sofia Lorens — Чайный вальс</h2>
                         <div class="work-descr">Музыкальный клип</div>
                     </article>
 
                     <article class="work-card">
-                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-4" style="background-image: url('https://rutube.ru/api/video/8503c73cbaaf457bfa11e8aa46204d44/thumbnail/?redirect=1');">
+                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-4" style="background-image: url('../media/video-thumbs/video-4.jpg'), linear-gradient(135deg, #242422 0%, #141413 100%);">
                             <div class="video-play-overlay"><div class="video-play-btn">▶</div></div>
-                            <iframe id="video-4" src="" frameBorder="0" allow="clipboard-write" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+                            <iframe id="video-4" src="" frameBorder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
                         </div>
                         <h2 class="work-title">Арсалан — Мир с тобой</h2>
                         <div class="work-descr">Reels / Shorts (промо ролик)</div>
                     </article>
 
                     <article class="work-card">
-                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-5" style="background-image: url('https://rutube.ru/api/video/9832395c69a2f4c56a34d18f3f1db69a/thumbnail/?redirect=1');">
+                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-5" style="background-image: url('../media/video-thumbs/video-5.jpg'), linear-gradient(135deg, #242422 0%, #141413 100%);">
                             <div class="video-play-overlay"><div class="video-play-btn">▶</div></div>
-                            <iframe id="video-5" src="" frameBorder="0" allow="clipboard-write" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+                            <iframe id="video-5" src="" frameBorder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
                         </div>
                         <h2 class="work-title">break the silence</h2>
                         <div class="work-descr">Личный проект / атмосферное видео</div>
                     </article>
 
                     <article class="work-card">
-                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-6" style="background-image: url('https://rutube.ru/api/video/194bba4bbc0024d31de5a30fd7783bad/thumbnail/?redirect=1');">
+                        <div class="video-block-wrapper js-rutube-lazy" data-video-id="video-6" style="background-image: url('../media/video-thumbs/video-6.jpg'), linear-gradient(135deg, #242422 0%, #141413 100%);">
                             <div class="video-play-overlay"><div class="video-play-btn">▶</div></div>
-                            <iframe id="video-6" src="" frameBorder="0" allow="clipboard-write" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+                            <iframe id="video-6" src="" frameBorder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
                         </div>
                         <h2 class="work-title">OCEANARIUM</h2>
                         <div class="work-descr">Личный проект / атмосферное видео</div>
@@ -959,14 +1030,33 @@
 
     <div class="section-divider"></div>
 
-    <footer class="site-footer">
+        <footer class="site-footer">
         <div class="container">
-            © 2026 CHECHEVATA. ВСЕ ПРАВА ЗАЩИЩЕНЫ.
+            <div>© 2026 CHECHEVATA. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</div>
+            <div style="margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, 0.55); line-height: 1.6;">
+                Самозанятый Гукасьян Даниил Арутюнович &bull; ИНН 780725048634 &bull; г. Санкт-Петербург &bull;
+                <a href="mailto:girokira1@yandex.ru" style="text-decoration: underline;">girokira1@yandex.ru</a>
+            </div>
+            <div style="margin-top: 10px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 20px; font-size: 13px;">
+                <a href="../policy.html" style="text-decoration: underline; color: rgba(255, 255, 255, 0.72);">Политика обработки персональных данных</a>
+                <button type="button" id="openCookieSettings" style="background: none; border: none; color: rgba(255, 255, 255, 0.72); text-decoration: underline; cursor: pointer; font: inherit; padding: 0;">Настройки cookie</button>
+            </div>
+            <div style="max-width: 720px; margin: 12px auto 0; font-size: 12px; color: rgba(255, 255, 255, 0.34); line-height: 1.45;">
+                Информация на сайте и указанные цены носят ознакомительный характер и не являются публичной офертой (ст. 437 ГК РФ).
+            </div>
         </div>
     </footer>
 
-    <script type="text/javascript" src="https://static.tildacdn.info/js/jquery-1.10.2.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
+        <!-- ЛАЙТБОКС ДЛЯ СЕРИЙ ФОТО -->
+    <div class="che-lightbox" id="cheLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+        <button class="che-lightbox-btn che-lightbox-close" id="cheLbClose" type="button" aria-label="Закрыть">×</button>
+        <button class="che-lightbox-btn che-lightbox-prev" id="cheLbPrev" type="button" aria-label="Предыдущее фото">‹</button>
+        <button class="che-lightbox-btn che-lightbox-next" id="cheLbNext" type="button" aria-label="Следующее фото">›</button>
+        <div class="che-lightbox-stage">
+            <img class="che-lightbox-img" id="cheLbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Просмотр фото" />
+        </div>
+        <div class="che-lightbox-caption" id="cheLbCaption"></div>
+    </div>
 
     <script>
         // Мобильное выпадающее меню
@@ -989,7 +1079,80 @@
             }
         })();
 
-        $(document).ready(function() {
+        // Встроенный лайтбокс для серий фотографий (без jQuery и внешних CDN)
+        (function() {
+            const lb = document.getElementById('cheLightbox');
+            const lbImg = document.getElementById('cheLbImg');
+            const lbCaption = document.getElementById('cheLbCaption');
+            const lbClose = document.getElementById('cheLbClose');
+            const lbPrev = document.getElementById('cheLbPrev');
+            const lbNext = document.getElementById('cheLbNext');
+
+            let currentItems = [];
+            let currentIndex = 0;
+
+            function render() {
+                if (!currentItems.length) return;
+                const item = currentItems[currentIndex];
+                lbImg.src = item.src;
+                lbImg.alt = item.title || 'Фотография';
+                const counter = currentItems.length > 1 ? ` (${currentIndex + 1} / ${currentItems.length})` : '';
+                lbCaption.textContent = (item.title || '') + counter;
+                const showNav = currentItems.length > 1;
+                lbPrev.classList.toggle('hidden', !showNav);
+                lbNext.classList.toggle('hidden', !showNav);
+            }
+
+            function openGallery(items, startIdx) {
+                currentItems = items;
+                currentIndex = startIdx || 0;
+                render();
+                lb.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeGallery() {
+                lb.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            function step(delta) {
+                if (!currentItems.length) return;
+                currentIndex = (currentIndex + delta + currentItems.length) % currentItems.length;
+                render();
+            }
+
+            document.querySelectorAll('[class*="magnific-gallery-"]').forEach(function(group) {
+                const links = Array.from(group.querySelectorAll('a.gallery-link, a.gallery-link-home'));
+                const items = links.map(function(a) {
+                    return { src: a.getAttribute('href'), title: a.getAttribute('title') || '' };
+                });
+                links.forEach(function(link, idx) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        openGallery(items, idx);
+                    });
+                });
+            });
+
+            if (lbClose) lbClose.addEventListener('click', closeGallery);
+            if (lbPrev) lbPrev.addEventListener('click', function() { step(-1); });
+            if (lbNext) lbNext.addEventListener('click', function() { step(1); });
+            if (lb) {
+                lb.addEventListener('click', function(e) {
+                    if (e.target === lb) closeGallery();
+                });
+            }
+            document.addEventListener('keydown', function(e) {
+                if (!lb || !lb.classList.contains('open')) return;
+                if (e.key === 'Escape') closeGallery();
+                if (e.key === 'ArrowLeft') step(-1);
+                if (e.key === 'ArrowRight') step(1);
+            });
+        })();
+
+        // Вкладки Фото / Видео и загрузка Rutube только после согласия на cookie
+        (function() {
             const videoSources = {
                 'video-1': 'https://rutube.ru/play/embed/c251bef202788ae64476e4a695da616a/',
                 'video-2': 'https://rutube.ru/play/embed/30fd86e02ee2b36a7e372485ec2cf0bf/',
@@ -999,51 +1162,295 @@
                 'video-6': 'https://rutube.ru/play/embed/194bba4bbc0024d31de5a30fd7783bad/'
             };
 
-            for (let i = 1; i <= 14; i++) {
-                $(`.magnific-gallery-${i}`).magnificPopup({
-                    delegate: 'a.gallery-link',
-                    type: 'image',
-                    gallery: { enabled: true }
+            document.querySelectorAll('.js-rutube-lazy').forEach(function(container) {
+                container.addEventListener('click', function() {
+                    if (typeof window.canLoadThirdPartyMedia === 'function' && !window.canLoadThirdPartyMedia()) {
+                        return;
+                    }
+                    const videoId = container.getAttribute('data-video-id');
+                    const iframe = container.querySelector('iframe');
+                    if (iframe && !container.classList.contains('playing')) {
+                        iframe.setAttribute('src', videoSources[videoId]);
+                        container.classList.add('playing');
+                    }
+                });
+            });
+
+            const segControl = document.getElementById('portfolioTabs');
+            const segBtns = document.querySelectorAll('.segment-btn');
+            const pageTitle = document.getElementById('pageTitle');
+            const pageDesc = document.getElementById('pageDescription');
+            const photoTab = document.getElementById('photo-tab');
+            const videoTab = document.getElementById('video-tab');
+
+            segBtns.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const targetTab = btn.getAttribute('data-tab');
+                    segBtns.forEach(function(b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+
+                    if (targetTab === 'video') {
+                        if (segControl) segControl.classList.add('video-active');
+                        if (pageTitle) pageTitle.textContent = 'ВИДЕОПОРТФОЛИО';
+                        if (pageDesc) pageDesc.textContent = 'Нажмите на карточку, чтобы запустить видеоролик';
+                        if (photoTab) photoTab.classList.remove('active');
+                        if (videoTab) videoTab.classList.add('active');
+                    } else {
+                        if (segControl) segControl.classList.remove('video-active');
+                        if (pageTitle) pageTitle.textContent = 'ГАЛЕРЕЯ СЕРИЙ';
+                        if (pageDesc) pageDesc.textContent = 'Нажмите на фото, чтобы открыть серию целиком';
+                        document.querySelectorAll('.js-rutube-lazy').forEach(function(c) { c.classList.remove('playing'); });
+                        document.querySelectorAll('#video-tab iframe').forEach(function(f) { f.setAttribute('src', ''); });
+                        if (videoTab) videoTab.classList.remove('active');
+                        if (photoTab) photoTab.classList.add('active');
+                    }
+                });
+            });
+        })();
+    </script>
+    <!-- COOKIE-БАННЕР -->
+    <style>
+        .che-cookie {
+            display: none;
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: min(352px, calc(100vw - 32px));
+            background: rgba(20, 20, 18, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(232, 220, 200, 0.18);
+            border-radius: 18px;
+            padding: 16px 18px;
+            z-index: 10000;
+            color: #ffffff;
+            font-size: 13px;
+            line-height: 1.45;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        .che-cookie-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .che-cookie-title {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #e8dcc8;
+        }
+        .che-cookie-toggle {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.55);
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            padding: 0;
+            transition: color 0.2s ease;
+        }
+        .che-cookie-toggle:hover {
+            color: #ffffff;
+        }
+        .che-cookie-text {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 12.5px;
+            margin-bottom: 12px;
+        }
+        .che-cookie-text a {
+            color: #e8dcc8;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .che-cookie-prefs {
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .che-cookie-prefs.open {
+            display: flex;
+        }
+        .che-cookie-prefs label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .che-cookie-prefs input[type="checkbox"] {
+            accent-color: #e8dcc8;
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+        .che-cookie-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .che-cookie-btn {
+            flex: 1;
+            padding: 9px 12px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        .che-cookie-btn-accept {
+            background: #ffffff;
+            color: #131312;
+            border: 1px solid #ffffff;
+        }
+        .che-cookie-btn-accept:hover {
+            background: #e8dcc8;
+            border-color: #e8dcc8;
+        }
+        .che-cookie-btn-reject {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+        }
+        .che-cookie-btn-reject:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+        .che-cookie-save {
+            display: none;
+            width: 100%;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid rgba(232, 220, 200, 0.35);
+            color: #e8dcc8;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        .che-cookie-save.open {
+            display: block;
+        }
+        .che-cookie-save:hover {
+            background: rgba(232, 220, 200, 0.12);
+        }
+        @media screen and (max-width: 480px) {
+            .che-cookie {
+                right: 16px;
+                left: 16px;
+                bottom: 16px;
+                width: auto;
+                padding: 14px 16px;
+            }
+        }
+    </style>
+
+    <div id="cookieBanner" class="che-cookie" role="dialog" aria-label="Настройки файлов cookie">
+        <div class="che-cookie-head">
+            <span class="che-cookie-title">Cookie</span>
+            <button type="button" id="cookieTogglePrefs" class="che-cookie-toggle">Настроить</button>
+        </div>
+        <p class="che-cookie-text">
+            Используем технические cookie и плеер Rutube (только с вашего согласия).
+            <a href="../policy.html">Политика ПДн</a>
+        </p>
+        <div id="cookiePrefs" class="che-cookie-prefs">
+            <label style="opacity:0.75; cursor:not-allowed;">
+                <input type="checkbox" checked disabled />
+                <span>Технические (обязательные)</span>
+            </label>
+            <label>
+                <input type="checkbox" id="cookieMediaCheck" />
+                <span>Видеоплеер Rutube</span>
+            </label>
+        </div>
+        <div class="che-cookie-actions">
+            <button type="button" id="cookieAcceptAll" class="che-cookie-btn che-cookie-btn-accept">Принять</button>
+            <button type="button" id="cookieRejectAll" class="che-cookie-btn che-cookie-btn-reject">Отклонить</button>
+        </div>
+        <button type="button" id="cookieSaveChoice" class="che-cookie-save">Сохранить выбор</button>
+    </div>
+
+    <script>
+        (function() {
+            const STORAGE_KEY = 'chechevata_cookie_consent_v1';
+            const banner = document.getElementById('cookieBanner');
+            const prefs = document.getElementById('cookiePrefs');
+            const toggleBtn = document.getElementById('cookieTogglePrefs');
+            const mediaCheck = document.getElementById('cookieMediaCheck');
+            const saveBtn = document.getElementById('cookieSaveChoice');
+            const openBtn = document.getElementById('openCookieSettings');
+
+            function getConsent() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY));
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function saveConsent(mediaAllowed) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        necessary: true,
+                        media: !!mediaAllowed,
+                        updatedAt: new Date().toISOString()
+                    }));
+                } catch (e) {}
+                if (banner) banner.style.display = 'none';
+            }
+
+            function openBanner(expandPrefs) {
+                const current = getConsent();
+                if (mediaCheck) mediaCheck.checked = current ? !!current.media : false;
+                if (expandPrefs && prefs && saveBtn) {
+                    prefs.classList.add('open');
+                    saveBtn.classList.add('open');
+                }
+                if (banner) banner.style.display = 'block';
+            }
+
+            if (!getConsent()) {
+                openBanner(false);
+            }
+
+            if (toggleBtn && prefs && saveBtn) {
+                toggleBtn.addEventListener('click', function() {
+                    const opened = prefs.classList.toggle('open');
+                    saveBtn.classList.toggle('open', opened);
                 });
             }
 
-            $('.js-rutube-lazy').on('click', function() {
-                const container = $(this);
-                const videoId = container.data('video-id');
-                const iframe = container.find('iframe');
+            const acceptBtn = document.getElementById('cookieAcceptAll');
+            const rejectBtn = document.getElementById('cookieRejectAll');
 
-                if (!container.hasClass('playing')) {
-                    iframe.attr('src', videoSources[videoId]);
-                    container.addClass('playing');
-                }
-            });
+            if (acceptBtn) acceptBtn.addEventListener('click', function() { saveConsent(true); });
+            if (rejectBtn) rejectBtn.addEventListener('click', function() { saveConsent(false); });
+            if (saveBtn) saveBtn.addEventListener('click', function() { saveConsent(mediaCheck && mediaCheck.checked); });
+            if (openBtn) openBtn.addEventListener('click', function() { openBanner(true); });
 
-            $('.segment-btn').on('click', function() {
-                const targetTab = $(this).data('tab');
-
-                $('.segment-btn').removeClass('active');
-                $(this).addClass('active');
-
-                if (targetTab === 'video') {
-                    $('.ios-segment-control').addClass('video-active');
-                    $('#pageTitle').text('ВИДЕОПОРТФОЛИО');
-                    $('#pageDescription').text('Нажмите на карточку, чтобы запустить видеоролик');
-
-                    $('#photo-tab').removeClass('active');
-                    $('#video-tab').addClass('active');
-                } else {
-                    $('.ios-segment-control').removeClass('video-active');
-                    $('#pageTitle').text('ГАЛЕРЕЯ СЕРИЙ');
-                    $('#pageDescription').text('Нажмите на фото, чтобы открыть серию целиком');
-
-                    $('.js-rutube-lazy').removeClass('playing');
-                    $('#video-tab iframe').attr('src', '');
-
-                    $('#video-tab').removeClass('active');
-                    $('#photo-tab').addClass('active');
-                }
-            });
-        });
+            window.canLoadThirdPartyMedia = function() {
+                const consent = getConsent();
+                if (consent && consent.media) return true;
+                openBanner(true);
+                return false;
+            };
+        })();
     </script>
 </body>
 </html>
