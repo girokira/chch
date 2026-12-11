@@ -1046,12 +1046,47 @@
             pointer-events: auto;
         }
 
+        @keyframes lbShimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
         .lightbox-img {
             max-width: 92vw;
             max-height: 88vh;
             border-radius: 12px;
             box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
             object-fit: contain;
+            opacity: 1;
+            transition: opacity 0.25s ease;
+        }
+
+        .lightbox.is-loading .lightbox-img {
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .lightbox-skeleton {
+            display: none;
+            width: min(680px, 84vw);
+            height: min(520px, 64vh);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.04) 25%,
+                rgba(232, 220, 200, 0.13) 50%,
+                rgba(255, 255, 255, 0.04) 75%
+            );
+            background-size: 200% 100%;
+            animation: lbShimmer 1.35s ease-in-out infinite;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+        }
+
+        .lightbox.is-loading .lightbox-skeleton {
+            display: block;
         }
 
         .lightbox-close {
@@ -1760,6 +1795,7 @@
     <!-- ЛАЙТБОКС -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
         <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть">×</button>
+        <div class="lightbox-skeleton" aria-hidden="true"></div>
         <img class="lightbox-img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Увеличенное фото" />
     </div>
 
@@ -1789,9 +1825,13 @@
             const lightboxClose = document.getElementById('lightboxClose');
             const triggers = document.querySelectorAll('.js-lightbox-trigger');
 
+            let lbToken = 0;
+
             function closeLightbox() {
                 if (!lightbox) return;
+                lbToken++;
                 lightbox.classList.remove('open');
+                lightbox.classList.remove('is-loading');
             }
 
             triggers.forEach(function(item) {
@@ -1799,8 +1839,26 @@
                     const imgEl = item.querySelector('img');
                     const src = imgEl ? imgEl.getAttribute('src') : item.getAttribute('data-full');
                     if (src && lightbox && lightboxImg) {
-                        lightboxImg.setAttribute('src', src);
+                        const reqId = ++lbToken;
+                        lightbox.classList.add('is-loading');
                         lightbox.classList.add('open');
+
+                        const loader = new Image();
+                        loader.onload = function() {
+                            if (reqId !== lbToken) return;
+                            lightboxImg.setAttribute('src', src);
+                            lightbox.classList.remove('is-loading');
+                        };
+                        loader.onerror = function() {
+                            if (reqId !== lbToken) return;
+                            lightbox.classList.remove('is-loading');
+                        };
+                        loader.src = src;
+
+                        if (loader.complete && loader.naturalWidth > 0) {
+                            lightboxImg.setAttribute('src', src);
+                            lightbox.classList.remove('is-loading');
+                        }
                     }
                 });
             });

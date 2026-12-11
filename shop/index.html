@@ -561,7 +561,11 @@
             }
         }
 
-        /* Встроенный лайтбокс для серий фотографий (без jQuery и внешних CDN) */
+                /* Встроенный лайтбокс для серий фотографий со скелетон-загрузкой */
+        @keyframes cheSkeletonShimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
         .che-lightbox {
             position: fixed;
             inset: 0;
@@ -596,12 +600,75 @@
             border-radius: 12px;
             box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
             object-fit: contain;
+            opacity: 1;
+            transition: opacity 0.25s ease;
         }
+        .che-lightbox-stage.is-loading .che-lightbox-img {
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+            pointer-events: none;
+        }
+        .che-lightbox-skeleton {
+            display: none;
+            width: min(680px, 84vw);
+            height: min(520px, 64vh);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #1b1b19;
+            padding: 18px;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+            overflow: hidden;
+        }
+        .che-lightbox-stage.is-loading .che-lightbox-skeleton {
+            display: flex;
+        }
+        .che-sk-shimmer {
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.04) 25%,
+                rgba(232, 220, 200, 0.13) 50%,
+                rgba(255, 255, 255, 0.04) 75%
+            );
+            background-size: 200% 100%;
+            animation: cheSkeletonShimmer 1.35s ease-in-out infinite;
+        }
+        .che-sk-media {
+            flex: 1;
+            width: 100%;
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .che-sk-icon {
+            width: 48px;
+            height: 48px;
+            opacity: 0.22;
+            color: #e8dcc8;
+        }
+        .che-sk-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .che-sk-line {
+            height: 10px;
+            border-radius: 999px;
+        }
+        .che-sk-line-main { width: 46%; }
+        .che-sk-line-short { width: 18%; }
         .che-lightbox-caption {
             margin-top: 14px;
             color: rgba(255, 255, 255, 0.8);
             font-size: 14px;
             text-align: center;
+            min-height: 22px;
         }
         .che-lightbox-btn {
             position: fixed;
@@ -629,6 +696,8 @@
         .che-lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
         .che-lightbox-btn.hidden { display: none; }
         @media screen and (max-width: 600px) {
+            .che-lightbox { padding: 16px; }
+            .che-lightbox-skeleton { width: 88vw; height: 56vh; padding: 14px; }
             .che-lightbox-prev { left: 10px; width: 40px; height: 40px; font-size: 20px; }
             .che-lightbox-next { right: 10px; width: 40px; height: 40px; font-size: 20px; }
         }
@@ -927,7 +996,20 @@
         <button class="che-lightbox-btn che-lightbox-close" id="cheLbClose" type="button" aria-label="Закрыть">×</button>
         <button class="che-lightbox-btn che-lightbox-prev" id="cheLbPrev" type="button" aria-label="Предыдущее фото">‹</button>
         <button class="che-lightbox-btn che-lightbox-next" id="cheLbNext" type="button" aria-label="Следующее фото">›</button>
-        <div class="che-lightbox-stage">
+        <div class="che-lightbox-stage" id="cheLbStage">
+            <div class="che-lightbox-skeleton" aria-hidden="true">
+                <div class="che-sk-media che-sk-shimmer">
+                    <svg class="che-sk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                        <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                        <path d="M21 15l-5-5L5 21"></path>
+                    </svg>
+                </div>
+                <div class="che-sk-meta">
+                    <div class="che-sk-line che-sk-line-main che-sk-shimmer"></div>
+                    <div class="che-sk-line che-sk-line-short che-sk-shimmer"></div>
+                </div>
+            </div>
             <img class="che-lightbox-img" id="cheLbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Просмотр фото" />
         </div>
         <div class="che-lightbox-caption" id="cheLbCaption"></div>
@@ -954,9 +1036,10 @@
             }
         })();
 
-        // Встроенный лайтбокс для серий фотографий (без jQuery и внешних CDN)
+        // Встроенный лайтбокс со скелетон-интерфейсом, предзагрузкой и свайпами
         (function() {
             const lb = document.getElementById('cheLightbox');
+            const lbStage = document.getElementById('cheLbStage');
             const lbImg = document.getElementById('cheLbImg');
             const lbCaption = document.getElementById('cheLbCaption');
             const lbClose = document.getElementById('cheLbClose');
@@ -965,29 +1048,68 @@
 
             let currentItems = [];
             let currentIndex = 0;
+            let loadToken = 0;
+            let touchStartX = 0;
+
+            function preloadAdjacent() {
+                if (currentItems.length <= 1) return;
+                const nextIdx = (currentIndex + 1) % currentItems.length;
+                const prevIdx = (currentIndex - 1 + currentItems.length) % currentItems.length;
+                [nextIdx, prevIdx].forEach(function(idx) {
+                    const pre = new Image();
+                    pre.src = currentItems[idx].src;
+                });
+            }
 
             function render() {
                 if (!currentItems.length) return;
                 const item = currentItems[currentIndex];
-                lbImg.src = item.src;
-                lbImg.alt = item.title || 'Фотография';
+                const reqId = ++loadToken;
+
                 const counter = currentItems.length > 1 ? ` (${currentIndex + 1} / ${currentItems.length})` : '';
                 lbCaption.textContent = (item.title || '') + counter;
                 const showNav = currentItems.length > 1;
                 lbPrev.classList.toggle('hidden', !showNav);
                 lbNext.classList.toggle('hidden', !showNav);
+
+                // Сразу скрываем предыдущее фото и показываем скелетон
+                if (lbStage) lbStage.classList.add('is-loading');
+
+                const loader = new Image();
+                loader.onload = function() {
+                    if (reqId !== loadToken) return;
+                    lbImg.src = item.src;
+                    lbImg.alt = item.title || 'Фотография';
+                    if (lbStage) lbStage.classList.remove('is-loading');
+                    preloadAdjacent();
+                };
+                loader.onerror = function() {
+                    if (reqId !== loadToken) return;
+                    if (lbStage) lbStage.classList.remove('is-loading');
+                };
+                loader.src = item.src;
+
+                if (loader.complete && loader.naturalWidth > 0) {
+                    if (reqId !== loadToken) return;
+                    lbImg.src = item.src;
+                    lbImg.alt = item.title || 'Фотография';
+                    if (lbStage) lbStage.classList.remove('is-loading');
+                    preloadAdjacent();
+                }
             }
 
             function openGallery(items, startIdx) {
                 currentItems = items;
                 currentIndex = startIdx || 0;
-                render();
                 lb.classList.add('open');
                 document.body.style.overflow = 'hidden';
+                render();
             }
 
             function closeGallery() {
+                loadToken++;
                 lb.classList.remove('open');
+                if (lbStage) lbStage.classList.remove('is-loading');
                 document.body.style.overflow = '';
             }
 
@@ -1017,6 +1139,20 @@
                 lb.addEventListener('click', function(e) {
                     if (e.target === lb) closeGallery();
                 });
+                lb.addEventListener('touchstart', function(e) {
+                    if (e.changedTouches && e.changedTouches.length) {
+                        touchStartX = e.changedTouches[0].screenX;
+                    }
+                }, { passive: true });
+                lb.addEventListener('touchend', function(e) {
+                    if (!lb.classList.contains('open') || currentItems.length <= 1) return;
+                    if (e.changedTouches && e.changedTouches.length) {
+                        const diff = e.changedTouches[0].screenX - touchStartX;
+                        if (Math.abs(diff) > 45) {
+                            step(diff < 0 ? 1 : -1);
+                        }
+                    }
+                }, { passive: true });
             }
             document.addEventListener('keydown', function(e) {
                 if (!lb || !lb.classList.contains('open')) return;
